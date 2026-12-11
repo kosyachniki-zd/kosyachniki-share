@@ -1,551 +1,1333 @@
-HTML
 <!DOCTYPE html>
-<html lang="ru" data-theme="discord">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Косячники днищеее — Discord-сервер по ЖД симуляторам (ZDSimulator, RTrainSim)</title>
-    <meta name="description" content="Официальный сайт Discord-сервера «Косячники днищеее». Сообщество любителей железнодорожных симуляторов ZDSimulator, RTrainSim, разработок, мультиплеерных сессий и других игр.">
-    <meta name="keywords" content="Косячники днищеее, ZDSimulator, RTrainSim, ЖД симуляторы, Discord сервер, мультиплеер ЖД, разработки RTrainSim">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            /* Тема 1: Строгий тёмный Discord */
-            --bg-main: #1e1f22;
-            --bg-secondary: #2b2d31;
-            --bg-card: #313338;
-            --bg-card-hover: #383a40;
-            --accent: #5865f2;
-            --accent-hover: #4752c4;
-            --accent-soft: rgba(88, 101, 242, 0.15);
-            --text-main: #f2f3f5;
-            --text-muted: #b5bac1;
-            --border: #3f4147;
-            --badge-head: #f0b232;
-            --badge-admin: #5865f2;
-            --badge-partner: #23a55a;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КОСЯЧНИКИ SHARE — Сервис картинок и скриншотов</title>
+  <style>
+    :root,
+    html[data-theme="discord"] {
+      --bg-main: #18191c;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(88, 101, 242, 0.14), transparent 42%),
+                 radial-gradient(circle at 88% 12%, rgba(88, 101, 242, 0.08), transparent 38%);
+      --bg-card: #24262b;
+      --bg-panel: #2c2f36;
+      --bg-elevated: #1c1d21;
+      --border-color: #383b44;
+      --border-hover: rgba(88, 101, 242, 0.65);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #5865f2;
+      --accent-hover: #4752c4;
+      --accent-soft: rgba(88, 101, 242, 0.16);
+      --shadow-card: 0 18px 40px rgba(0, 0, 0, 0.36);
+      --shadow-btn: 0 6px 18px rgba(88, 101, 242, 0.28);
+    }
 
-        [data-theme="emerald"] {
-            /* Тема 2: Строгий тёмно-изумрудный */
-            --bg-main: #0c1613;
-            --bg-secondary: #12211c;
-            --bg-card: #162923;
-            --bg-card-hover: #1c352d;
-            --accent: #10b981;
-            --accent-hover: #059669;
-            --accent-soft: rgba(16, 185, 129, 0.15);
-            --text-main: #ecfdf5;
-            --text-muted: #9ca3af;
-            --border: #234238;
-            --badge-head: #f59e0b;
-            --badge-admin: #10b981;
-            --badge-partner: #34d399;
-        }
+    html[data-theme="emerald"] {
+      --bg-main: #03110d;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.16), transparent 44%),
+                 radial-gradient(circle at 88% 12%, rgba(5, 150, 105, 0.1), transparent 40%);
+      --bg-card: #091e18;
+      --bg-panel: #0e2922;
+      --bg-elevated: #051510;
+      --border-color: #194439;
+      --border-hover: rgba(16, 185, 129, 0.7);
+      --text-main: #ecfdf5;
+      --text-muted: #86b7a6;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.52);
+      --shadow-btn: 0 6px 20px rgba(16, 185, 129, 0.25);
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            line-height: 1.6;
-            transition: background-color 0.25s ease, color 0.25s ease;
-        }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.5;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
 
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg-elevated) 84%, transparent);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
 
-        /* Шапка и навигация */
-        header {
-            background-color: var(--bg-secondary);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            transition: background-color 0.25s ease, border-color 0.25s ease;
-        }
+    .header-inner {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
 
-        .nav-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 68px;
-            gap: 16px;
-        }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.45px;
+      color: var(--text-main);
+      text-decoration: none;
+    }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 800;
-            font-size: 1.15rem;
-            letter-spacing: -0.02em;
-        }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent-soft), transparent);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 15px;
+      box-shadow: inset 0 0 12px var(--accent-soft);
+    }
 
-        .logo-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-            color: #fff;
-            flex-shrink: 0;
-        }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--text-muted);
-        }
+    .theme-switch {
+      display: flex;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 11px;
+      padding: 3px;
+      gap: 3px;
+    }
 
-        .nav-links a:hover {
-            color: var(--text-main);
-        }
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
 
-        .theme-switch {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-family: inherit;
-        }
+    .theme-btn:hover {
+      color: var(--text-main);
+    }
 
-        .theme-switch:hover {
-            background: var(--bg-card-hover);
-            border-color: var(--accent);
-        }
+    .theme-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
 
-        /* Главный экран (Hero) */
-        .hero {
-            padding: 80px 0 70px;
-            text-align: center;
-            background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 65%);
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
 
-        .server-tag {
-            display: inline-block;
-            background: var(--accent-soft);
-            color: var(--accent);
-            border: 1px solid var(--accent);
-            padding: 6px 14px;
-            border-radius: 999px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
+    .btn:active {
+      transform: scale(0.98);
+    }
 
-        .hero h1 {
-            font-size: clamp(2.2rem, 5vw, 3.4rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            margin-bottom: 18px;
-            line-height: 1.15;
-        }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow-btn);
+    }
 
-        .hero p {
-            max-width: 680px;
-            margin: 0 auto 34px;
-            color: var(--text-muted);
-            font-size: 1.1rem;
-        }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
 
-        .hero-actions {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            flex-wrap: wrap;
-        }
+    .btn-secondary {
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
 
-        .btn-primary {
-            background: var(--accent);
-            color: #ffffff;
-            padding: 14px 28px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 1rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            transition: background 0.2s ease, transform 0.15s ease;
-        }
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: var(--accent-soft);
+    }
 
-        .btn-primary:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
-        }
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 9px;
+      box-shadow: none;
+    }
 
-        .btn-secondary {
-            background: var(--bg-card);
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            padding: 14px 24px;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: background 0.2s ease;
-        }
+    .btn-sm.btn-primary:hover {
+      transform: none;
+    }
 
-        .btn-secondary:hover {
-            background: var(--bg-card-hover);
-        }
+    main {
+      padding: 30px 0 64px;
+    }
 
-        /* Секции */
-        section {
-            padding: 60px 0;
-        }
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
 
-        .section-header {
-            margin-bottom: 36px;
-        }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
 
-        .section-header h2 {
-            font-size: 1.85rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            margin-bottom: 8px;
-        }
+    h1 {
+      font-size: clamp(25px, 3.6vw, 35px);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
 
-        .section-header p {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
+    h2 {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
 
-        /* Сетка карточек "О сервере" */
-        .grid-4 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-        }
+    .sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
 
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 24px;
-            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-        }
+    .perks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
 
-        .card:hover {
-            transform: translateY(-3px);
-            border-color: var(--accent);
-            background: var(--bg-card-hover);
-        }
+    @media (max-width: 820px) {
+      .perks-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
-        .card-icon {
-            font-size: 1.8rem;
-            margin-bottom: 14px;
-            display: inline-block;
-        }
+    .perk-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
 
-        .card h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
+    .perk-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-1px);
+    }
 
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
+    .perk-card strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
 
-        /* Правила */
-        .rules-list {
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-        }
+    .perk-card span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
 
-        .rule-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-left: 4px solid var(--accent);
-            border-radius: 10px;
-            padding: 18px 22px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
+    .presets-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
 
-        .rule-num {
-            background: var(--accent-soft);
-            color: var(--accent);
-            font-weight: 800;
-            width: 34px;
-            height: 34px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
+    .preset-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text-main);
+    }
 
-        .rule-text {
-            font-size: 1rem;
-            font-weight: 500;
-        }
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
 
-        /* Команда сервера */
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 18px;
-        }
+    .opt-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
 
-        .member-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 22px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+    .opt-field label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
 
-        .role-badge {
-            display: inline-block;
-            width: fit-content;
-            font-size: 0.78rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
 
-        .role-head {
-            background: rgba(240, 178, 50, 0.15);
-            color: var(--badge-head);
-            border: 1px solid rgba(240, 178, 50, 0.35);
-        }
+    select,
+    input[type="text"],
+    input[type="range"] {
+      accent-color: var(--accent);
+    }
 
-        .role-admin {
-            background: var(--accent-soft);
-            color: var(--badge-admin);
-            border: 1px solid var(--accent);
-        }
+    select,
+    .text-input {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 13px;
+      width: 100%;
+      transition: border-color 0.2s ease;
+    }
 
-        .role-partner {
-            background: rgba(35, 165, 90, 0.15);
-            color: var(--badge-partner);
-            border: 1px solid rgba(35, 165, 90, 0.35);
-        }
+    select:focus,
+    .text-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
 
-        .member-nick {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--text-main);
-            word-break: break-word;
-        }
+    .extra-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
 
-        /* Футер */
-        footer {
-            background: var(--bg-secondary);
-            border-top: 1px solid var(--border);
-            padding: 32px 0;
-            margin-top: 40px;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
+    .extra-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-        @media (max-width: 700px) {
-            .nav-links {
-                display: none;
-            }
-            .hero {
-                padding: 55px 0 45px;
-            }
-        }
-    </style>
+    .extra-group input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .mini-range {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-range input[type="range"] {
+      width: 78px;
+    }
+
+    .sr-file-input {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      opacity: 0;
+    }
+
+    .dropzone {
+      display: block;
+      border: 2px dashed var(--border-color);
+      background: linear-gradient(180deg, var(--bg-panel), color-mix(in srgb, var(--bg-panel) 65%, var(--bg-elevated)));
+      border-radius: 16px;
+      padding: 36px 22px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .dropzone strong {
+      display: block;
+      font-size: 16.5px;
+      margin-bottom: 5px;
+    }
+
+    .dropzone span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .active-item {
+      display: none;
+      margin-top: 18px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .active-item.visible {
+      display: flex;
+    }
+
+    .live-preview-box {
+      width: 248px;
+      height: 154px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-elevated);
+      background-image:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.03) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.03) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .active-thumb {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.16s ease, filter 0.08s linear;
+    }
+
+    .live-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 7px;
+      padding: 2px 8px;
+      margin-left: 7px;
+      vertical-align: middle;
+    }
+
+    .active-meta {
+      flex: 1;
+      min-width: 250px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meta-line {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .meta-line strong {
+      color: var(--text-main);
+    }
+
+    .link-box {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-box .text-input {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 14px;
+    }
+
+    .history-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .history-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .history-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+    }
+
+    .history-title {
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .history-info {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .empty-history {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      padding: 10px 0;
+    }
+
+    .about-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .about-text p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      max-width: 680px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 20px 0 32px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">К</span>
+        <span>КОСЯЧНИКИ SHARE</span>
+      </a>
 
-    <header>
-        <div class="container nav-wrap">
-            <a href="#" class="logo">
-                <div class="logo-icon">🚆</div>
-                <span>Косячники днищеее</span>
-            </a>
-
-            <nav class="nav-links">
-                <a href="#about">О сервере</a>
-                <a href="#rules">Правила</a>
-                <a href="#team">Команда</a>
-            </nav>
-
-            <button class="theme-switch" id="themeBtn" onclick="toggleTheme()">
-                🎨 Тема: Тёмный Discord
-            </button>
+      <div class="header-right">
+        <div class="theme-switch" role="group" aria-label="Выбор темы">
+          <button type="button" class="theme-btn active" id="btn-theme-discord" data-theme="discord">Discord Blue</button>
+          <button type="button" class="theme-btn" id="btn-theme-emerald" data-theme="emerald">Тёмно-изумрудная</button>
         </div>
-    </header>
+        <button type="button" class="btn btn-primary" id="pick-file-btn">+ Загрузить</button>
+      </div>
+    </div>
+  </header>
 
-    <main>
-        <!-- Главный экран -->
-        <section class="hero">
-            <div class="container">
-                <span class="server-tag">ZDSimulator • RTrainSim • Разработки</span>
-                <h1>Косячники днищеее</h1>
-                <p>
-                    Дружелюбное железнодорожное сообщество и игровой Discord-сервер. 
-                    Совместные поездки, собственные разработки для симуляторов, помощь новичкам и ламповое общение без токсичности.
-                </p>
-                <div class="hero-actions">
-                    <!-- https://discord.gg/Wgw4Dszxxk -->
-                    <a href="https://discord.gg/https://discord.gg/Wgw4Dszxxk" target="_blank" rel="noopener" class="btn-primary">
-                        Войти на сервер в Discord
-                    </a>
-                    <a href="#rules" class="btn-secondary">Читать правила</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Чем мы занимаемся -->
-        <section id="about">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Чем живёт наш сервер</h2>
-                    <p>Всё для фанатов железной дороги, моддинга и хороших игр</p>
-                </div>
-
-                <div class="grid-4">
-                    <div class="card">
-                        <span class="card-icon">🛤️</span>
-                        <h3>ЖД симуляторы</h3>
-                        <p>Регулярные совместные сессии и обсуждения по ZDSimulator, RTrainSim и другой железнодорожной тематике.</p>
-                    </div>
-
-                    <div class="card">
-                        <span class="card-icon">🛠️</span>
-                        <h3>Свои разработки</h3>
-                        <p>Создаём, тестируем и дорабатываем дополнения, для железнодорожных симуляторов.</p>
-                    </div>
-
-                    <div class="card">
-                        <span class="card-icon">🤝</span>
-                        <h3>Помощь новичкам</h3>
-                        <p>Подскажем, как запустить локомотив, настроить симулятор, установить дополнения и разобраться в тонкостях.</p>
-                    </div>
-
-                    <div class="card">
-                        <span class="card-icon">🎮</span>
-                        <h3>Другие игры и общение</h3>
-                        <p>Не зацикливаемся только на рельсах — собираемся в другие игры и просто общаемся в тёплой компании.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Правила -->
-        <section id="rules">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Основные правила сервера</h2>
-                    <p>Простые принципы, благодаря которым у нас комфортно каждому</p>
-                </div>
-
-                <div class="rules-list">
-                    <div class="rule-item">
-                        <div class="rule-num">1</div>
-                        <div class="rule-text">Основным языком общения на сервере является русский.</div>
-                    </div>
-
-                    <div class="rule-item">
-                        <div class="rule-num">2</div>
-                        <div class="rule-text">Запрещено размещать любого вида рекламу (сторонних серверов, каналов и ресурсов без согласования).</div>
-                    </div>
-
-                    <div class="rule-item">
-                        <div class="rule-num">3</div>
-                        <div class="rule-text">Приветствуется доброжелательная атмосфера, взаимоуважение и интересные совместные сессии.</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Команда -->
-        <section id="team">
-            <div class="container">
-                <div class="section-header">
-                    <h2>Команда и партнёры</h2>
-                    <p>Люди, которые развивают сервер и поддерживают порядок</p>
-                </div>
-
-                <div class="team-grid">
-                    <div class="member-card">
-                        <span class="role-badge role-head">Глава сервера</span>
-                        <div class="member-nick">@MicroW</div>
-                    </div>
-
-                    <div class="member-card">
-                        <span class="role-badge role-head">Глава сервера</span>
-                        <div class="member-nick">@Artik3234</div>
-                    </div>
-
-                    <div class="member-card">
-                        <span class="role-badge role-admin">Администратор</span>
-                        <div class="member-nick">@Dm0091/50623</div>
-                    </div>
-
-                    <div class="member-card">
-                        <span class="role-badge role-partner">Партнёр сервера</span>
-                        <div class="member-nick">@CHASS</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>© 2026 Discord-сервер «Косячники днищеее» • ZDSimulator & RTrainSim Community</p>
+  <main id="top">
+    <div class="container">
+      <section class="panel" id="uploader">
+        <div class="top-bar">
+          <div>
+            <h1>Косячники Share <span class="live-badge">LIVE ПРЕВЬЮ</span></h1>
+            <p class="sub">Рабочий сервис картинок и скриншотов: быстрая подготовка, копирование и история сессии.</p>
+          </div>
         </div>
-    </footer>
 
-    <script>
-        function toggleTheme() {
-            const html = document.documentElement;
-            const btn = document.getElementById('themeBtn');
-            const current = html.getAttribute('data-theme');
+        <div class="perks-grid">
+          <div class="perk-card">
+            <strong>Мгновенный ввод</strong>
+            <span>Перетаскивание файлов, выбор с ПК и вставка из буфера по Ctrl + V.</span>
+          </div>
+          <div class="perk-card">
+            <strong>Живая настройка</strong>
+            <span>Яркость, контраст и поворот меняются на картинке в реальном времени.</span>
+          </div>
+          <div class="perk-card">
+            <strong>Удобный обмен</strong>
+            <span>Копирование самой картинки или строки в нужном формате и галерея сессии.</span>
+          </div>
+        </div>
 
-            if (current === 'discord') {
-                html.setAttribute('data-theme', 'emerald');
-                btn.textContent = '🎨 Тема: Тёмно-изумрудный';
-            } else {
-                html.setAttribute('data-theme', 'discord');
-                btn.textContent = '🎨 Тема: Тёмный Discord';
-            }
+        <div class="presets-bar">
+          <span>Пресеты:</span>
+          <button type="button" class="btn btn-secondary btn-sm preset-btn active" id="preset-chat">Лёгкий для чата</button>
+          <button type="button" class="btn btn-secondary btn-sm preset-btn" id="preset-original">Чёткий оригинал</button>
+          <button type="button" class="btn btn-secondary btn-sm preset-btn" id="preset-hd">До 1920 px</button>
+        </div>
+
+        <div class="options-grid">
+          <div class="opt-field">
+            <label for="format-select">Формат вывода</label>
+            <select id="format-select">
+              <option value="image/webp" selected>WEBP (компактный)</option>
+              <option value="image/jpeg">JPEG (быстрый обмен)</option>
+              <option value="original">Оригинал (без пересжатия)</option>
+            </select>
+          </div>
+
+          <div class="opt-field">
+            <label for="quality-range">Качество сжатия</label>
+            <div class="range-wrap">
+              <input type="range" id="quality-range" min="0.4" max="1" step="0.05" value="0.85" />
+              <span id="quality-val">85%</span>
+            </div>
+          </div>
+
+          <div class="opt-field">
+            <label for="max-width-select">Ограничение ширины</label>
+            <select id="max-width-select">
+              <option value="1280" selected>Макс. 1280 px</option>
+              <option value="1920">Макс. 1920 px</option>
+              <option value="0">Без ограничения</option>
+            </select>
+          </div>
+
+          <div class="opt-field">
+            <label for="copy-mode-select">Формат копирования</label>
+            <select id="copy-mode-select">
+              <option value="url">Прямая ссылка / URL</option>
+              <option value="bbcode">BBCode [img]</option>
+              <option value="markdown">Markdown ![img]</option>
+              <option value="html">HTML &lt;img&gt;</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="extra-bar">
+          <div class="extra-group">
+            <button type="button" class="btn btn-secondary btn-sm" id="rotate-left-btn">↺ -90°</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="rotate-right-btn">↻ +90°</button>
+            <span class="mini-range">
+              <span>Яркость:</span>
+              <input type="range" id="brightness-range" min="50" max="150" step="2" value="100" />
+              <span id="brightness-val">100%</span>
+            </span>
+            <span class="mini-range">
+              <span>Контраст:</span>
+              <input type="range" id="contrast-range" min="50" max="150" step="2" value="100" />
+              <span id="contrast-val">100%</span>
+            </span>
+            <button type="button" class="btn btn-secondary btn-sm" id="reset-adjust-btn">Сброс кадра</button>
+          </div>
+
+          <div class="extra-group">
+            <input type="checkbox" id="tag-toggle" />
+            <label for="tag-toggle">Подпись в угол:</label>
+            <input type="text" id="tag-text" class="text-input" value="КОСЯЧНИКИ SHARE" style="max-width: 175px; padding: 5px 8px;" />
+          </div>
+        </div>
+
+        <input type="file" id="file-input" class="sr-file-input" accept="image/*" multiple />
+        <label for="file-input" class="dropzone" id="dropzone">
+          <strong>Перетащи сюда скриншоты, выбери файлы или нажми Ctrl + V</strong>
+          <span>PNG, JPG, WEBP, GIF • Живой предпросмотр яркости и контраста, вес, размер и скачивание</span>
+        </label>
+
+        <div class="active-item" id="active-item">
+          <div class="live-preview-box">
+            <img src="" alt="Живой предпросмотр" class="active-thumb" id="active-thumb" />
+          </div>
+          <div class="active-meta">
+            <div class="meta-line">
+              Файл: <strong id="active-name">—</strong> • Было: <strong id="active-orig-size">—</strong> → Стало: <strong id="active-size">—</strong> • Размер: <strong id="active-dims">—</strong>
+            </div>
+            <div class="link-box">
+              <input type="text" class="text-input" id="active-output" readonly />
+              <button type="button" class="btn btn-primary" id="copy-active-btn">Копировать</button>
+              <button type="button" class="btn btn-secondary" id="copy-img-btn">Копировать картинку</button>
+              <a class="btn btn-secondary" id="download-active-btn" download="screenshot.webp">Скачать</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="gallery">
+        <div class="section-head">
+          <h2>Галерея сессии</h2>
+          <div class="section-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="copy-all-btn">Копировать все</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="clear-history-btn">Очистить</button>
+          </div>
+        </div>
+
+        <div class="history-grid" id="history-grid">
+          <p class="empty-history" id="empty-history">Загруженные изображения появятся здесь.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="about">
+        <div class="about-box">
+          <div class="about-text">
+            <h2>Коротко о нас</h2>
+            <p>
+              Мы — команда проекта «Косячники днищеее». Собираем удобные инструменты под свои задачи и общаемся на нашем сервере в Discord.
+            </p>
+          </div>
+          <a href="https://discord.gg/ВАШ_ИНВАЙТ" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            Наш Discord-сервер
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>КОСЯЧНИКИ SHARE • Косячники днищеее</span>
+      <span>Темы: Discord Blue / Тёмно-изумрудная</span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const btnDiscord = document.getElementById("btn-theme-discord");
+      const btnEmerald = document.getElementById("btn-theme-emerald");
+
+      function getSavedTheme() {
+        try {
+          return localStorage.getItem("kosyachniki_share_theme") || "discord";
+        } catch (err) {
+          return "discord";
         }
-    </script>
+      }
 
+      function setTheme(theme) {
+        const current = theme === "emerald" ? "emerald" : "discord";
+        document.documentElement.setAttribute("data-theme", current);
+        if (btnDiscord) btnDiscord.classList.toggle("active", current === "discord");
+        if (btnEmerald) btnEmerald.classList.toggle("active", current === "emerald");
+        try {
+          localStorage.setItem("kosyachniki_share_theme", current);
+        } catch (err) {}
+      }
+
+      setTheme(getSavedTheme());
+      if (btnDiscord) btnDiscord.addEventListener("click", function () { setTheme("discord"); });
+      if (btnEmerald) btnEmerald.addEventListener("click", function () { setTheme("emerald"); });
+
+      const fileInput = document.getElementById("file-input");
+      const pickFileBtn = document.getElementById("pick-file-btn");
+      const dropzone = document.getElementById("dropzone");
+
+      const formatSelect = document.getElementById("format-select");
+      const qualityRange = document.getElementById("quality-range");
+      const qualityVal = document.getElementById("quality-val");
+      const maxWidthSelect = document.getElementById("max-width-select");
+      const copyModeSelect = document.getElementById("copy-mode-select");
+
+      const rotateLeftBtn = document.getElementById("rotate-left-btn");
+      const rotateRightBtn = document.getElementById("rotate-right-btn");
+      const brightnessRange = document.getElementById("brightness-range");
+      const brightnessVal = document.getElementById("brightness-val");
+      const contrastRange = document.getElementById("contrast-range");
+      const contrastVal = document.getElementById("contrast-val");
+      const resetAdjustBtn = document.getElementById("reset-adjust-btn");
+
+      const tagToggle = document.getElementById("tag-toggle");
+      const tagText = document.getElementById("tag-text");
+
+      const presetChat = document.getElementById("preset-chat");
+      const presetOriginal = document.getElementById("preset-original");
+      const presetHd = document.getElementById("preset-hd");
+
+      const activeItem = document.getElementById("active-item");
+      const activeThumb = document.getElementById("active-thumb");
+      const activeName = document.getElementById("active-name");
+      const activeOrigSize = document.getElementById("active-orig-size");
+      const activeSize = document.getElementById("active-size");
+      const activeDims = document.getElementById("active-dims");
+      const activeOutput = document.getElementById("active-output");
+      const copyActiveBtn = document.getElementById("copy-active-btn");
+      const copyImgBtn = document.getElementById("copy-img-btn");
+      const downloadActiveBtn = document.getElementById("download-active-btn");
+
+      const historyGrid = document.getElementById("history-grid");
+      const emptyHistory = document.getElementById("empty-history");
+      const clearHistoryBtn = document.getElementById("clear-history-btn");
+      const copyAllBtn = document.getElementById("copy-all-btn");
+
+      let rotationDeg = 0;
+      let sourceFile = null;
+      let sourceDataUrl = "";
+      let currentActiveData = null;
+      let latestHistoryCard = null;
+      const sessionItems = [];
+
+      function applyLiveVisualPreview() {
+        if (!sourceDataUrl) return;
+        const b = Number(brightnessRange.value);
+        const c = Number(contrastRange.value);
+        activeThumb.src = sourceDataUrl;
+        activeThumb.style.filter = "brightness(" + b + "%) contrast(" + c + "%)";
+        activeThumb.style.transform = "rotate(" + rotationDeg + "deg)";
+      }
+
+      let reprocessTimer = null;
+      function scheduleReprocessCurrent() {
+        applyLiveVisualPreview();
+        if (!sourceFile) return;
+        clearTimeout(reprocessTimer);
+        reprocessTimer = setTimeout(async function () {
+          const processed = await processImageFile(sourceFile);
+          showActive(processed, true);
+          updateLatestHistoryCard(processed);
+        }, 120);
+      }
+
+      function setActivePresetButton(activeBtn) {
+        [presetChat, presetOriginal, presetHd].forEach(function (b) {
+          if (b) b.classList.toggle("active", b === activeBtn);
+        });
+      }
+
+      if (presetChat) {
+        presetChat.addEventListener("click", function () {
+          formatSelect.value = "image/webp";
+          qualityRange.value = "0.85";
+          qualityVal.textContent = "85%";
+          maxWidthSelect.value = "1280";
+          setActivePresetButton(presetChat);
+          scheduleReprocessCurrent();
+        });
+      }
+
+      if (presetOriginal) {
+        presetOriginal.addEventListener("click", function () {
+          formatSelect.value = "original";
+          qualityRange.value = "1";
+          qualityVal.textContent = "100%";
+          maxWidthSelect.value = "0";
+          setActivePresetButton(presetOriginal);
+          scheduleReprocessCurrent();
+        });
+      }
+
+      if (presetHd) {
+        presetHd.addEventListener("click", function () {
+          formatSelect.value = "image/webp";
+          qualityRange.value = "0.9";
+          qualityVal.textContent = "90%";
+          maxWidthSelect.value = "1920";
+          setActivePresetButton(presetHd);
+          scheduleReprocessCurrent();
+        });
+      }
+
+      if (pickFileBtn && fileInput) {
+        pickFileBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          fileInput.click();
+        });
+      }
+
+      qualityRange.addEventListener("input", function () {
+        qualityVal.textContent = Math.round(Number(qualityRange.value) * 100) + "%";
+        scheduleReprocessCurrent();
+      });
+
+      brightnessRange.addEventListener("input", function () {
+        brightnessVal.textContent = brightnessRange.value + "%";
+        scheduleReprocessCurrent();
+      });
+
+      contrastRange.addEventListener("input", function () {
+        contrastVal.textContent = contrastRange.value + "%";
+        scheduleReprocessCurrent();
+      });
+
+      formatSelect.addEventListener("change", scheduleReprocessCurrent);
+      maxWidthSelect.addEventListener("change", scheduleReprocessCurrent);
+      tagToggle.addEventListener("change", scheduleReprocessCurrent);
+      tagText.addEventListener("input", scheduleReprocessCurrent);
+
+      rotateLeftBtn.addEventListener("click", function () {
+        rotationDeg = (rotationDeg - 90 + 360) % 360;
+        rotateLeftBtn.textContent = rotationDeg ? "↺ -90° (" + rotationDeg + "°)" : "↺ -90°";
+        scheduleReprocessCurrent();
+      });
+
+      rotateRightBtn.addEventListener("click", function () {
+        rotationDeg = (rotationDeg + 90) % 360;
+        rotateRightBtn.textContent = rotationDeg ? "↻ +90° (" + rotationDeg + "°)" : "↻ +90°";
+        scheduleReprocessCurrent();
+      });
+
+      resetAdjustBtn.addEventListener("click", function () {
+        rotationDeg = 0;
+        rotateLeftBtn.textContent = "↺ -90°";
+        brightnessRange.value = "100";
+        brightnessVal.textContent = "100%";
+        contrastRange.value = "100";
+        contrastVal.textContent = "100%";
+        tagToggle.checked = false;
+        scheduleReprocessCurrent();
+      });
+
+      function formatBytes(bytes) {
+        if (!bytes) return "0 Б";
+        const k = 1024;
+        const sizes = ["Б", "КБ", "МБ"];
+        const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(k)));
+        return (bytes / Math.pow(k, i)).toFixed(i === 0 ? 0 : 1) + " " + sizes[i];
+      }
+
+      function formatOutputString(url, name) {
+        const mode = copyModeSelect.value;
+        if (mode === "bbcode") return "[img]" + url + "[/img]";
+        if (mode === "markdown") return "![" + name + "](" + url + ")";
+        if (mode === "html") return '<img src="' + url + '" alt="' + name + '" />';
+        return url;
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+
+      function fallbackCopy(text) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        try { document.execCommand("copy"); } catch (err) {}
+        temp.remove();
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise(function (resolve) {
+          const reader = new FileReader();
+          reader.onload = function (e) { resolve(e.target.result); };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function processImageFile(file) {
+        return new Promise(function (resolve) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            const img = new Image();
+            img.onload = function () {
+              const swapped = rotationDeg === 90 || rotationDeg === 270;
+              const baseW = swapped ? img.height : img.width;
+              const baseH = swapped ? img.width : img.height;
+
+              const maxW = Number(maxWidthSelect.value) || 0;
+              let targetW = baseW;
+              let targetH = baseH;
+
+              if (maxW > 0 && baseW > maxW) {
+                targetW = maxW;
+                targetH = Math.round((baseH * maxW) / baseW);
+              }
+
+              const brightness = Number(brightnessRange.value);
+              const contrast = Number(contrastRange.value);
+              const addTag = tagToggle.checked && tagText.value.trim().length > 0;
+              const selectedFormat = formatSelect.value;
+
+              const hasAdjust =
+                rotationDeg !== 0 ||
+                brightness !== 100 ||
+                contrast !== 100 ||
+                addTag ||
+                (maxW > 0 && baseW > maxW) ||
+                selectedFormat !== "original";
+
+              if (!hasAdjust) {
+                resolve({
+                  name: file.name || "screenshot.png",
+                  url: e.target.result,
+                  blob: file,
+                  origSizeText: formatBytes(file.size),
+                  sizeText: formatBytes(file.size),
+                  dims: baseW + "×" + baseH
+                });
+                return;
+              }
+
+              const canvas = document.createElement("canvas");
+              canvas.width = targetW;
+              canvas.height = targetH;
+              const ctx = canvas.getContext("2d");
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = "high";
+              ctx.filter = "brightness(" + brightness + "%) contrast(" + contrast + "%)";
+
+              ctx.save();
+              ctx.translate(targetW / 2, targetH / 2);
+              ctx.rotate((rotationDeg * Math.PI) / 180);
+              const drawW = swapped ? targetH : targetW;
+              const drawH = swapped ? targetW : targetH;
+              ctx.drawImage(img, -drawW / 2, -drawH / 2, drawW, drawH);
+              ctx.restore();
+
+              ctx.filter = "none";
+
+              if (addTag) {
+                const label = tagText.value.trim();
+                const pad = Math.max(8, Math.round(targetW * 0.012));
+                const fontSize = Math.max(12, Math.round(targetW * 0.016));
+                ctx.font = "700 " + fontSize + "px system-ui, sans-serif";
+                const textWidth = ctx.measureText(label).width;
+                const boxW = textWidth + pad * 2;
+                const boxH = Math.max(24, Math.round(targetW * 0.028));
+                const x = targetW - boxW - pad;
+                const y = targetH - boxH - pad;
+
+                ctx.fillStyle = "rgba(15, 17, 21, 0.72)";
+                ctx.fillRect(x, y, boxW, boxH);
+                ctx.fillStyle = "#ffffff";
+                ctx.textBaseline = "middle";
+                ctx.fillText(label, x + pad, y + boxH / 2);
+              }
+
+              const outputMime = selectedFormat === "original" ? (file.type || "image/png") : selectedFormat;
+              const quality = Number(qualityRange.value);
+
+              canvas.toBlob(
+                function (blob) {
+                  const finalBlob = blob || file;
+                  let ext = "png";
+                  if (outputMime === "image/webp") ext = "webp";
+                  else if (outputMime === "image/jpeg") ext = "jpg";
+                  else if (file.name && file.name.includes(".")) ext = file.name.split(".").pop();
+
+                  const baseName = (file.name || "screenshot").replace(/\.[^.]+$/, "");
+                  const finalName = baseName + "." + ext;
+                  const blobUrl = URL.createObjectURL(finalBlob);
+
+                  resolve({
+                    name: finalName,
+                    url: blobUrl,
+                    blob: finalBlob,
+                    origSizeText: formatBytes(file.size),
+                    sizeText: formatBytes(finalBlob.size),
+                    dims: targetW + "×" + targetH
+                  });
+                },
+                outputMime,
+                quality
+              );
+            };
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function refreshAllFormattedStrings() {
+        if (currentActiveData) {
+          activeOutput.value = formatOutputString(currentActiveData.url, currentActiveData.name);
+        }
+        historyGrid.querySelectorAll(".history-card").forEach(function (card) {
+          const idx = Number(card.dataset.index);
+          const item = sessionItems[idx];
+          if (item) {
+            card.dataset.formatted = formatOutputString(item.url, item.name);
+          }
+        });
+      }
+
+      function showActive(item) {
+        currentActiveData = item;
+        activeThumb.src = item.url;
+        activeThumb.style.filter = "none";
+        activeThumb.style.transform = "none";
+        activeName.textContent = item.name;
+        activeOrigSize.textContent = item.origSizeText;
+        activeSize.textContent = item.sizeText;
+        activeDims.textContent = item.dims;
+        activeOutput.value = formatOutputString(item.url, item.name);
+        downloadActiveBtn.href = item.url;
+        downloadActiveBtn.download = item.name;
+        activeItem.classList.add("visible");
+      }
+
+      function buildHistoryCardHtml(item) {
+        return (
+          '<img src="' + item.url + '" alt="' + item.name + '" />' +
+          '<div class="history-title" title="' + item.name + '">' + item.name + '</div>' +
+          '<div class="history-info">' + item.dims + ' • ' + item.sizeText + '</div>' +
+          '<div class="history-actions">' +
+          '<button type="button" class="btn btn-primary btn-sm copy-card-btn">Копировать</button>' +
+          '<a class="btn btn-secondary btn-sm" href="' + item.url + '" download="' + item.name + '">Скачать</a>' +
+          '<button type="button" class="btn btn-secondary btn-sm del-card-btn">×</button>' +
+          '</div>'
+        );
+      }
+
+      function attachHistoryCardEvents(card, item) {
+        card.querySelector(".copy-card-btn").addEventListener("click", function (e) {
+          const btn = e.currentTarget;
+          copyText(card.dataset.formatted || formatOutputString(item.url, item.name)).then(function () {
+            const prev = btn.textContent;
+            btn.textContent = "Ок!";
+            setTimeout(function () { btn.textContent = prev; }, 1200);
+          });
+        });
+
+        card.querySelector(".del-card-btn").addEventListener("click", function () {
+          if (latestHistoryCard === card) latestHistoryCard = null;
+          card.remove();
+          if (!historyGrid.querySelector(".history-card") && emptyHistory) {
+            emptyHistory.style.display = "block";
+          }
+        });
+      }
+
+      function addToHistory(item) {
+        if (emptyHistory) emptyHistory.style.display = "none";
+
+        const index = sessionItems.push(item) - 1;
+        const card = document.createElement("div");
+        card.className = "history-card";
+        card.dataset.index = String(index);
+        card.dataset.formatted = formatOutputString(item.url, item.name);
+        card.innerHTML = buildHistoryCardHtml(item);
+        attachHistoryCardEvents(card, item);
+
+        historyGrid.prepend(card);
+        latestHistoryCard = card;
+      }
+
+      function updateLatestHistoryCard(item) {
+        if (!latestHistoryCard || !latestHistoryCard.isConnected) return;
+        const idx = Number(latestHistoryCard.dataset.index);
+        sessionItems[idx] = item;
+        latestHistoryCard.dataset.formatted = formatOutputString(item.url, item.name);
+        latestHistoryCard.innerHTML = buildHistoryCardHtml(item);
+        attachHistoryCardEvents(latestHistoryCard, item);
+      }
+
+      async function handleFiles(fileList) {
+        const files = Array.from(fileList || []).filter(function (f) {
+          return f.type && f.type.startsWith("image/");
+        });
+        for (const file of files) {
+          sourceFile = file;
+          sourceDataUrl = await readFileAsDataUrl(file);
+          applyLiveVisualPreview();
+          const processed = await processImageFile(file);
+          showActive(processed);
+          addToHistory(processed);
+        }
+      }
+
+      copyModeSelect.addEventListener("change", refreshAllFormattedStrings);
+
+      copyActiveBtn.addEventListener("click", function () {
+        if (!activeOutput.value) return;
+        copyText(activeOutput.value).then(function () {
+          const prev = copyActiveBtn.textContent;
+          copyActiveBtn.textContent = "Скопировано!";
+          setTimeout(function () { copyActiveBtn.textContent = prev; }, 1400);
+        });
+      });
+
+      copyImgBtn.addEventListener("click", async function () {
+        if (!currentActiveData || !window.ClipboardItem || !navigator.clipboard || !navigator.clipboard.write) {
+          copyActiveBtn.click();
+          return;
+        }
+        try {
+          let blob = currentActiveData.blob;
+          if (!blob || blob.type !== "image/png") {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.src = currentActiveData.url;
+            await new Promise(function (res, rej) {
+              img.onload = res;
+              img.onerror = rej;
+            });
+            const c = document.createElement("canvas");
+            c.width = img.width;
+            c.height = img.height;
+            c.getContext("2d").drawImage(img, 0, 0);
+            blob = await new Promise(function (res) { c.toBlob(res, "image/png"); });
+          }
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          const prev = copyImgBtn.textContent;
+          copyImgBtn.textContent = "Картинка в буфере!";
+          setTimeout(function () { copyImgBtn.textContent = prev; }, 1500);
+        } catch (err) {
+          copyActiveBtn.click();
+        }
+      });
+
+      copyAllBtn.addEventListener("click", function () {
+        const cards = Array.from(historyGrid.querySelectorAll(".history-card")).reverse();
+        if (!cards.length) return;
+        const lines = cards.map(function (c) { return c.dataset.formatted; }).filter(Boolean);
+        copyText(lines.join("\n")).then(function () {
+          const prev = copyAllBtn.textContent;
+          copyAllBtn.textContent = "Скопировано!";
+          setTimeout(function () { copyAllBtn.textContent = prev; }, 1400);
+        });
+      });
+
+      clearHistoryBtn.addEventListener("click", function () {
+        latestHistoryCard = null;
+        historyGrid.querySelectorAll(".history-card").forEach(function (el) { el.remove(); });
+        if (emptyHistory) emptyHistory.style.display = "block";
+      });
+
+      fileInput.addEventListener("change", function (e) {
+        handleFiles(e.target.files);
+        fileInput.value = "";
+      });
+
+      dropzone.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+
+      dropzone.addEventListener("dragleave", function () {
+        dropzone.classList.remove("dragover");
+      });
+
+      dropzone.addEventListener("drop", function (e) {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+        handleFiles(e.dataTransfer.files);
+      });
+
+      window.addEventListener("paste", function (e) {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        const pastedFiles = [];
+        for (const item of items) {
+          if (item.type && item.type.startsWith("image/")) {
+            const f = item.getAsFile();
+            if (f) pastedFiles.push(f);
+          }
+        }
+        if (pastedFiles.length) handleFiles(pastedFiles);
+      });
+    });
+  </script>
 </body>
 </html>
