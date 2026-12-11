@@ -1,0 +1,551 @@
+HTML
+<!DOCTYPE html>
+<html lang="ru" data-theme="discord">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Косячники днищеее — Discord-сервер по ЖД симуляторам (ZDSimulator, RTrainSim)</title>
+    <meta name="description" content="Официальный сайт Discord-сервера «Косячники днищеее». Сообщество любителей железнодорожных симуляторов ZDSimulator, RTrainSim, разработок, мультиплеерных сессий и других игр.">
+    <meta name="keywords" content="Косячники днищеее, ZDSimulator, RTrainSim, ЖД симуляторы, Discord сервер, мультиплеер ЖД, разработки RTrainSim">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Тема 1: Строгий тёмный Discord */
+            --bg-main: #1e1f22;
+            --bg-secondary: #2b2d31;
+            --bg-card: #313338;
+            --bg-card-hover: #383a40;
+            --accent: #5865f2;
+            --accent-hover: #4752c4;
+            --accent-soft: rgba(88, 101, 242, 0.15);
+            --text-main: #f2f3f5;
+            --text-muted: #b5bac1;
+            --border: #3f4147;
+            --badge-head: #f0b232;
+            --badge-admin: #5865f2;
+            --badge-partner: #23a55a;
+        }
+
+        [data-theme="emerald"] {
+            /* Тема 2: Строгий тёмно-изумрудный */
+            --bg-main: #0c1613;
+            --bg-secondary: #12211c;
+            --bg-card: #162923;
+            --bg-card-hover: #1c352d;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --accent-soft: rgba(16, 185, 129, 0.15);
+            --text-main: #ecfdf5;
+            --text-muted: #9ca3af;
+            --border: #234238;
+            --badge-head: #f59e0b;
+            --badge-admin: #10b981;
+            --badge-partner: #34d399;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка и навигация */
+        header {
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .nav-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 68px;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .theme-switch {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .theme-switch:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+        }
+
+        /* Главный экран (Hero) */
+        .hero {
+            padding: 80px 0 70px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 65%);
+        }
+
+        .server-tag {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 18px;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 34px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 14px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card-hover);
+        }
+
+        /* Секции */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-header {
+            margin-bottom: 36px;
+        }
+
+        .section-header h2 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Сетка карточек "О сервере" */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 24px;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Правила */
+        .rules-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .rule-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 10px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .rule-num {
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: 800;
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .rule-text {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Команда сервера */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px;
+        }
+
+        .member-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .role-badge {
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .role-head {
+            background: rgba(240, 178, 50, 0.15);
+            color: var(--badge-head);
+            border: 1px solid rgba(240, 178, 50, 0.35);
+        }
+
+        .role-admin {
+            background: var(--accent-soft);
+            color: var(--badge-admin);
+            border: 1px solid var(--accent);
+        }
+
+        .role-partner {
+            background: rgba(35, 165, 90, 0.15);
+            color: var(--badge-partner);
+            border: 1px solid rgba(35, 165, 90, 0.35);
+        }
+
+        .member-nick {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        /* Футер */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 32px 0;
+            margin-top: 40px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 700px) {
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                padding: 55px 0 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrap">
+            <a href="#" class="logo">
+                <div class="logo-icon">🚆</div>
+                <span>Косячники днищеее</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#about">О сервере</a>
+                <a href="#rules">Правила</a>
+                <a href="#team">Команда</a>
+            </nav>
+
+            <button class="theme-switch" id="themeBtn" onclick="toggleTheme()">
+                🎨 Тема: Тёмный Discord
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Главный экран -->
+        <section class="hero">
+            <div class="container">
+                <span class="server-tag">ZDSimulator • RTrainSim • Разработки</span>
+                <h1>Косячники днищеее</h1>
+                <p>
+                    Дружелюбное железнодорожное сообщество и игровой Discord-сервер. 
+                    Совместные поездки, собственные разработки для симуляторов, помощь новичкам и ламповое общение без токсичности.
+                </p>
+                <div class="hero-actions">
+                    <!-- https://discord.gg/Wgw4Dszxxk -->
+                    <a href="https://discord.gg/https://discord.gg/Wgw4Dszxxk" target="_blank" rel="noopener" class="btn-primary">
+                        Войти на сервер в Discord
+                    </a>
+                    <a href="#rules" class="btn-secondary">Читать правила</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Чем мы занимаемся -->
+        <section id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Чем живёт наш сервер</h2>
+                    <p>Всё для фанатов железной дороги, моддинга и хороших игр</p>
+                </div>
+
+                <div class="grid-4">
+                    <div class="card">
+                        <span class="card-icon">🛤️</span>
+                        <h3>ЖД симуляторы</h3>
+                        <p>Регулярные совместные сессии и обсуждения по ZDSimulator, RTrainSim и другой железнодорожной тематике.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-icon">🛠️</span>
+                        <h3>Свои разработки</h3>
+                        <p>Создаём, тестируем и дорабатываем дополнения, для железнодорожных симуляторов.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-icon">🤝</span>
+                        <h3>Помощь новичкам</h3>
+                        <p>Подскажем, как запустить локомотив, настроить симулятор, установить дополнения и разобраться в тонкостях.</p>
+                    </div>
+
+                    <div class="card">
+                        <span class="card-icon">🎮</span>
+                        <h3>Другие игры и общение</h3>
+                        <p>Не зацикливаемся только на рельсах — собираемся в другие игры и просто общаемся в тёплой компании.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Правила -->
+        <section id="rules">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Основные правила сервера</h2>
+                    <p>Простые принципы, благодаря которым у нас комфортно каждому</p>
+                </div>
+
+                <div class="rules-list">
+                    <div class="rule-item">
+                        <div class="rule-num">1</div>
+                        <div class="rule-text">Основным языком общения на сервере является русский.</div>
+                    </div>
+
+                    <div class="rule-item">
+                        <div class="rule-num">2</div>
+                        <div class="rule-text">Запрещено размещать любого вида рекламу (сторонних серверов, каналов и ресурсов без согласования).</div>
+                    </div>
+
+                    <div class="rule-item">
+                        <div class="rule-num">3</div>
+                        <div class="rule-text">Приветствуется доброжелательная атмосфера, взаимоуважение и интересные совместные сессии.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Команда -->
+        <section id="team">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Команда и партнёры</h2>
+                    <p>Люди, которые развивают сервер и поддерживают порядок</p>
+                </div>
+
+                <div class="team-grid">
+                    <div class="member-card">
+                        <span class="role-badge role-head">Глава сервера</span>
+                        <div class="member-nick">@MicroW</div>
+                    </div>
+
+                    <div class="member-card">
+                        <span class="role-badge role-head">Глава сервера</span>
+                        <div class="member-nick">@Artik3234</div>
+                    </div>
+
+                    <div class="member-card">
+                        <span class="role-badge role-admin">Администратор</span>
+                        <div class="member-nick">@Dm0091/50623</div>
+                    </div>
+
+                    <div class="member-card">
+                        <span class="role-badge role-partner">Партнёр сервера</span>
+                        <div class="member-nick">@CHASS</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Discord-сервер «Косячники днищеее» • ZDSimulator & RTrainSim Community</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            const btn = document.getElementById('themeBtn');
+            const current = html.getAttribute('data-theme');
+
+            if (current === 'discord') {
+                html.setAttribute('data-theme', 'emerald');
+                btn.textContent = '🎨 Тема: Тёмно-изумрудный';
+            } else {
+                html.setAttribute('data-theme', 'discord');
+                btn.textContent = '🎨 Тема: Тёмный Discord';
+            }
+        }
+    </script>
+
+</body>
+</html>
